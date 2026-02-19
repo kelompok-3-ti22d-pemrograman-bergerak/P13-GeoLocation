@@ -1,0 +1,78 @@
+/* ===============================
+   MAP AREA
+=============================== */
+.map-container {
+  height: 45vh;
+  width: 100%;
+  position: relative;
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+}
+
+/* ===============================
+   CONTENT WRAPPER
+=============================== */
+.content-wrapper {
+  margin-top: -40px;
+  padding: 16px;
+}
+
+/* ===============================
+   CARD STYLE
+=============================== */
+.main-card {
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ===============================
+   INPUT STYLE
+=============================== */
+.custom-input {
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+
+/* ===============================
+   COORDINATE CHIP
+=============================== */
+.coordinate-box {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+/* ===============================
+   IMAGE PREVIEW
+=============================== */
+.image-preview img {
+  width: 100%;
+  border-radius: 16px;
+  margin-top: 10px;
+  object-fit: cover;
+}
+
+/* ===============================
+   BUTTON ANIMATION
+=============================== */
+.kirim-btn {
+  margin-top: 10px;
+  font-weight: bold;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.kirim-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ===============================
+   TOOLBAR SHADOW (PREMIUM LOOK)
+=============================== */
+ion-toolbar {
+  --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
