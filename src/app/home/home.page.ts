@@ -9,8 +9,8 @@ import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { GoogleMap } from '@capacitor/google-maps';
 
 import { addDoc, collection } from "firebase/firestore";
-import { getAuth, signOut } from "firebase/auth";
-import { firestore } from '../firebase-config';
+import { signOut } from "firebase/auth";
+import { firestore, auth } from '../firebase-config';
 
 @Component({
   selector: 'app-home',
@@ -27,8 +27,6 @@ export class HomePage implements OnInit {
   latitude: number = 0;
   longitude: number = 0;
   fotoPreview: string | undefined;
-
-  auth = getAuth();
 
   constructor(
     private alertCtrl: AlertController,
@@ -52,7 +50,7 @@ export class HomePage implements OnInit {
       this.map = await GoogleMap.create({
         id: 'kurir-map',
         element: this.mapRef.nativeElement,
-        apiKey: 'AIzaSyCqJ6WGgK20pQT1ravXzYeXfSw3hA6ChBM',
+        apiKey: 'API_KEY_GOOGLE_MAPS_KAMU',
         config: {
           center: {
             lat: this.latitude,
@@ -86,12 +84,12 @@ export class HomePage implements OnInit {
     }
 
     try {
-      // 1️⃣ Ambil Lokasi
+      // Ambil lokasi terbaru
       const position = await Geolocation.getCurrentPosition();
       this.latitude = position.coords.latitude;
       this.longitude = position.coords.longitude;
 
-      // 2️⃣ Ambil Foto (WAJIB Kamera)
+      // Ambil foto
       const image = await Camera.getPhoto({
         quality: 80,
         resultType: CameraResultType.Uri,
@@ -100,10 +98,10 @@ export class HomePage implements OnInit {
 
       this.fotoPreview = image.webPath;
 
-      // 3️⃣ Ambil User ID
-      const user = this.auth.currentUser;
+      // Ambil user login
+      const user = auth.currentUser;
 
-      // 4️⃣ Simpan ke Firestore
+      // Simpan ke Firestore
       await addDoc(collection(firestore, "pengiriman"), {
         idKurir: user?.uid,
         emailKurir: user?.email,
@@ -128,7 +126,7 @@ export class HomePage implements OnInit {
   // LOGOUT
   // =========================
   async logout() {
-    await signOut(this.auth);
+    await signOut(auth);
     this.router.navigate(['/login']);
   }
 

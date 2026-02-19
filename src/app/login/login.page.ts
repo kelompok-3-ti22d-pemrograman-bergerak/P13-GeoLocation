@@ -24,10 +24,9 @@ export class LoginPage {
   ) {}
 
   // =========================
-  // LOGIN FUNCTION
+  // LOGIN
   // =========================
   async login() {
-
     if (!this.email || !this.password) {
       this.showAlert("Email dan Password wajib diisi");
       return;
@@ -38,15 +37,14 @@ export class LoginPage {
       this.showAlert("Login berhasil!");
       this.router.navigate(['/home']);
     } catch (error: any) {
-      this.showAlert("Login gagal: " + error.message);
+      this.showAlert(this.getFirebaseError(error.code));
     }
   }
 
   // =========================
-  // REGISTER FUNCTION
+  // REGISTER
   // =========================
   async register() {
-
     if (!this.email || !this.password) {
       this.showAlert("Email dan Password wajib diisi");
       return;
@@ -54,14 +52,34 @@ export class LoginPage {
 
     try {
       await createUserWithEmailAndPassword(auth, this.email, this.password);
-      this.showAlert("Akun berhasil dibuat!");
+      this.showAlert("Akun berhasil dibuat! Silakan login.");
     } catch (error: any) {
-      this.showAlert("Register gagal: " + error.message);
+      this.showAlert(this.getFirebaseError(error.code));
     }
   }
 
   // =========================
-  // ALERT FUNCTION
+  // ERROR HANDLER (BIAR DEMO KELIHATAN PRO)
+  // =========================
+  getFirebaseError(code: string): string {
+    switch (code) {
+      case 'auth/user-not-found':
+        return 'User tidak ditemukan';
+      case 'auth/wrong-password':
+        return 'Password salah';
+      case 'auth/email-already-in-use':
+        return 'Email sudah terdaftar';
+      case 'auth/invalid-email':
+        return 'Format email tidak valid';
+      case 'auth/weak-password':
+        return 'Password minimal 6 karakter';
+      default:
+        return 'Terjadi kesalahan, coba lagi';
+    }
+  }
+
+  // =========================
+  // ALERT
   // =========================
   async showAlert(message: string) {
     const alert = await this.alertCtrl.create({
